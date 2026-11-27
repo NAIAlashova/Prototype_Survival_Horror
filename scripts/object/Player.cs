@@ -1,0 +1,160 @@
+using Godot;
+using System;
+
+[GlobalClass]
+public partial class Player : CharacterBody3D
+{
+    private float gravity = ProjectSettings.GetSetting("physics/3d/default_gravity").AsSingle();
+    [Export]
+    private float Speed = 5.0f;
+    [Export]
+    private float MouseSensitivity = 0.002f;
+    [Export]
+    private float damage = 10f;
+    [Export]
+    private Godot.Collections.Array<Node> Inventory = new Godot.Collections.Array<Node>();
+    private Label labelItemsNumber;
+    private Label label;
+    private RayCast3D rayCast;
+    private Node collider; 
+    private IInteractable iInteractable;
+    private bool isReading = false;
+
+    public override void _Ready()
+    {
+        // Захватывает движения мыши
+        Input.MouseMode = Input.MouseModeEnum.Captured;
+
+        // Захватывает Labels, связанные с интерфейсами игрока.
+        label = GetNode<Label>("CanvasLayer/CameraLabel");
+        rayCast = GetNode<RayCast3D>("Camera3D/RayCast3D");
+        labelItemsNumber = GetNode<Label>("CanvasLayer/LabelItemsNumber");
+
+        labelItemsNumber.Text = Inventory.Count.ToString();
+    }
+
+    // Обработка движения
+    public override void _PhysicsProcess(double delta)
+    {
+        Vector3 velocity = Velocity;
+        velocity.Y -= gravity * (float)delta;
+
+        Vector2 input = Input.GetVector("left", "right", "forward", "backward");
+        Vector3 movementDirection = Transform.Basis * new Vector3(input.X, 0, input.Y);
+        velocity.X = movementDirection.X * Speed;
+        velocity.Z = movementDirection.Z * Speed;
+        
+        // Не двигается во время чтения
+        if (isReading)
+        {
+            velocity = Vector3.Zero;
+        }
+
+        Velocity = velocity;
+        MoveAndSlide();
+    }
+
+    public override void _Process(double delta)
+    {
+        // Луч зрения
+        rayCast.ForceRaycastUpdate();
+        collider = rayCast.GetCollider() as Node;
+
+        // Заново определяем объект под прицелом каждый кадр.
+        iInteractable = null;
+        label.Text = "";
+
+        //Проверка на интерактивность объекта
+        if (collider != null)
+        {
+            if (collider is IInteractable i)
+            {
+                label.Text = $"Press 'E' to interact with {collider.Name}";
+                iInteractable = i;
+            }
+            else
+            {
+                iInteractable = collider.GetParentOfType<IInteractable>();
+                if (iInteractable != null)
+                {
+                    label.Text = $"Press 'E' to interact with door";
+                }
+            }
+        }
+    }
+
+    public override void _Input(InputEvent @event)
+    {
+        // Вращение игрока
+        if (isReading == false)
+        {
+            if (@event is InputEventMouseMotion mouseMotion)
+            {
+                RotateY(-mouseMotion.Relative.X * MouseSensitivity);
+
+                Camera3D camera = GetNode<Camera3D>("Camera3D");
+                camera.RotateX(-mouseMotion.Relative.Y * MouseSensitivity);
+                Vector3 cameraRotation = camera.Rotation;
+                cameraRotation.X = Mathf.Clamp(cameraRotation.X, Mathf.DegToRad(-70), Mathf.DegToRad(70));
+                camera.Rotation = cameraRotation;
+            }
+        }
+        
+        // Выход
+        if (@event.IsActionPressed("quit"))
+        {
+            GetTree().Quit();
+        }
+        
+        if (iInteractable != null)
+        {
+            Node3D node = iInteractable as Node3D;
+            // Реализация атаки и интеракций
+            if (@event.IsActionPressed("interact"))
+            {
+                GD.Print("Attempting to interact");
+                iInteractable.Interactive();
+
+                // Открывает или закрывает объект с интерфейсом чтения, в зависимости от текущего состояния
+                if (iInteractable is IReadable r)
+                {
+                    if (isReading)
+                    {
+                        r.Close();
+                        isReading = false;
+                    }
+                    else
+                    {
+                        r.Open();
+                        isReading = true;
+                    }
+                }
+
+                // Собирает объект с интерфейсом, позволяющем собирать объекты
+                if (iInteractable is ICollectible c) 
+                {
+                    Node cAsNode = c as Node;
+                    if (!(isReading) & !(Inventory.Contains(cAsNode)))
+                    {
+                        Inventory.Add(c as Node);
+                        labelItemsNumber.Text = Inventory.Count.ToString();
+                        c.OnCollect();
+                    }
+                    else
+                    {
+                        GD.Print("Cannot collect while reading");
+                    }
+                }
+            }
+
+            // Урон по объекту наносится отельным действием через соответствующий интерфейс.
+            if (@event.IsActionPressed("attack"))
+            {            
+                if (iInteractable is IDamageable d)
+                {
+                    d.ReceiveDamage(damage);
+                }
+            }
+        }
+    }
+}

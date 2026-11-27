@@ -1,0 +1,172 @@
+[gd_scene format=3 uid="uid://btn350dcbvidj"]
+
+[ext_resource type="Script" uid="uid://02x73q1e5jm5" path="res://scripts/object/Book.cs" id="1_a87uv"]
+[ext_resource type="PackedScene" uid="uid://cimw81845jwic" path="res://resources/book/medieval_open_book_2.glb" id="1_pu0g8"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4kxuq"]
+size = Vector3(3.7077637, 2.6345215, 5)
+
+[sub_resource type="Gradient" id="Gradient_leather"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(0.16, 0.065, 0.025, 1, 0.29, 0.135, 0.055, 1, 0.43, 0.235, 0.11, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_ceoqc"]
+seed = 37
+frequency = 0.045
+fractal_gain = 0.65
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_leather"]
+noise = SubResource("FastNoiseLite_ceoqc")
+color_ramp = SubResource("Gradient_leather")
+seamless = true
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cover"]
+content_margin_left = 24.0
+content_margin_top = 24.0
+content_margin_right = 24.0
+content_margin_bottom = 24.0
+texture = SubResource("NoiseTexture2D_leather")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_tajgs"]
+
+[sub_resource type="Gradient" id="Gradient_a87uv"]
+offsets = PackedFloat32Array(0, 0.45, 1)
+colors = PackedColorArray(0.71, 0.59, 0.35, 1, 0.88, 0.79, 0.55, 1, 0.97, 0.91, 0.72, 1)
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_paper"]
+noise = SubResource("FastNoiseLite_ceoqc")
+color_ramp = SubResource("Gradient_a87uv")
+seamless = true
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yx52g"]
+content_margin_left = 24.0
+content_margin_top = 24.0
+content_margin_right = 24.0
+content_margin_bottom = 24.0
+texture = SubResource("NoiseTexture2D_paper")
+
+[node name="Book" type="Area3D" unique_id=814992574 node_paths=PackedStringArray("Str1", "Str2", "canvasLayer")]
+script = ExtResource("1_a87uv")
+TextStr1 = "Мое имя rnskvnsncndСегодня XX.XX.XXXXИ это XXX в закрытом доме. Тут всё одинаковое. Книги, записки, двери.Я сломал каждую уже сотню раз и после каждого пробуждения они целые, будто только поставили.А теперь ещё ожила тень. Она всегда за мной.Мне страшно закрыть глаза, страшно снова уснуть,ведь наутро всё начнётся снова. И тень...О, я уверен, мне не мерещется. Она ожила, она ходит за мной.Боже, почему?Почему я всё ещё жив?"
+Str1 = NodePath("CanvasLayer/RichTextLabel1")
+TextStr2 = "Сегодня XX.XX.XXXXИ мне не мерещется"
+Str2 = NodePath("CanvasLayer/RichTextLabel2")
+canvasLayer = NodePath("CanvasLayer")
+metadata/_custom_type_script = "uid://02x73q1e5jm5"
+
+[node name="Sketchfab_Scene" parent="." unique_id=1557372330 instance=ExtResource("1_pu0g8")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=644182298]
+transform = Transform3D(1, 0, 0, 0, 1.5067812, 0, 0, 0, 0.98598623, 0, 0, 0)
+shape = SubResource("BoxShape3D_4kxuq")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=282791824]
+visible = false
+
+[node name="BookCover" type="TextEdit" parent="CanvasLayer" unique_id=1854189988]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -503.0
+offset_top = -239.0
+offset_right = 501.0
+offset_bottom = 272.0
+focus_mode = 0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.2, 0.15, 0.09, 1)
+theme_override_styles/normal = SubResource("StyleBoxTexture_cover")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_tajgs")
+theme_override_styles/read_only = SubResource("StyleBoxTexture_cover")
+editable = false
+
+[node name="TextEdit1" type="TextEdit" parent="CanvasLayer" unique_id=24655928]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -491.0
+offset_top = -228.0
+offset_right = -3.0
+offset_bottom = 261.0
+theme_override_colors/font_color = Color(0.2, 0.15, 0.09, 1)
+theme_override_styles/normal = SubResource("StyleBoxTexture_yx52g")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_tajgs")
+theme_override_styles/read_only = SubResource("StyleBoxTexture_yx52g")
+
+[node name="TextEdit2" type="TextEdit" parent="CanvasLayer" unique_id=1844698263]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 5.0
+offset_top = -227.0
+offset_right = 493.0
+offset_bottom = 262.0
+theme_override_colors/font_color = Color(0.2, 0.15, 0.09, 1)
+theme_override_styles/normal = SubResource("StyleBoxTexture_yx52g")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_tajgs")
+theme_override_styles/read_only = SubResource("StyleBoxTexture_yx52g")
+
+[node name="BookSpine" type="ColorRect" parent="CanvasLayer" unique_id=1571177903]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -3.0
+offset_top = -228.0
+offset_right = 5.0
+offset_bottom = 262.0
+mouse_filter = 2
+color = Color(0.12, 0.05, 0.02, 1)
+
+[node name="RichTextLabel1" type="RichTextLabel" parent="CanvasLayer" unique_id=1331068440]
+anchors_preset = -1
+anchor_left = 0.497
+anchor_top = 0.5
+anchor_right = 0.497
+anchor_bottom = 0.5
+offset_left = -465.544
+offset_top = -195.0
+offset_right = -39.544006
+offset_bottom = 228.0
+theme_override_colors/default_color = Color(0.2, 0.15, 0.09, 1)
+text = "Мое имя rnskvnsncnd
+Сегодня XX.XX.XXXX
+И это XXX в закрытом доме. 
+
+
+
+Тут всё одинаковое. Книги, записки, двери.
+Я сломал каждую уже сотню раз и после каждого 
+пробуждения они целые, будто только поставили.
+А теперь ещё ожила тень. 
+Она всегда за мной.
+Мне страшно закрыть глаза, страшно снова уснуть,
+ведь наутро всё начнётся снова. 
+И тень...
+О, я уверен, мне не мерещется. 
+Она ожила, она ходит за мной.
+Боже, почему?
+Почему я всё ещё жив?
+"
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="CanvasLayer" unique_id=891733962]
+anchors_preset = -1
+anchor_left = 0.497
+anchor_top = 0.5
+anchor_right = 0.497
+anchor_bottom = 0.5
+offset_left = 35.455994
+offset_top = -212.0
+offset_right = 467.456
+offset_bottom = 247.0
+theme_override_colors/default_color = Color(0.2, 0.15, 0.09, 1)
+text = "
+Сегодня XX.XX.XXXX
+
+И мне не мерещется"

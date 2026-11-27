@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://byeo0rd0f8i7u"]
+
+[ext_resource type="PackedScene" uid="uid://dwm6ryffsljb8" path="res://resources/note/Note.glb" id="1_ajsk2"]
+[ext_resource type="Script" uid="uid://ck81xst64gg23" path="res://scripts/object/Note.cs" id="1_iw6mk"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_mti6b"]
+radius = 6.900157
+
+[sub_resource type="Gradient" id="Gradient_paper"]
+offsets = PackedFloat32Array(0, 0.45, 1)
+colors = PackedColorArray(0.71, 0.59, 0.35, 1, 0.88, 0.79, 0.55, 1, 0.97, 0.91, 0.72, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_paper"]
+seed = 37
+frequency = 0.045
+fractal_gain = 0.65
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_tqwf5"]
+noise = SubResource("FastNoiseLite_paper")
+color_ramp = SubResource("Gradient_paper")
+seamless = true
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_paper"]
+content_margin_left = 24.0
+content_margin_top = 24.0
+content_margin_right = 24.0
+content_margin_bottom = 24.0
+texture = SubResource("NoiseTexture2D_tqwf5")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_paper_focus"]
+
+[node name="Note" type="Area3D" unique_id=1421904883 node_paths=PackedStringArray("canvasLayer")]
+script = ExtResource("1_iw6mk")
+canvasLayer = NodePath("CanvasLayer")
+metadata/_custom_type_script = "uid://ck81xst64gg23"
+
+[node name="Sketchfab_Scene" parent="." unique_id=1876374631 instance=ExtResource("1_ajsk2")]
+transform = Transform3D(2.9802322e-08, -1, 0, 1, 2.9802322e-08, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=199438711]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.59618723, 0)
+shape = SubResource("SphereShape3D_mti6b")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=401500091]
+visible = false
+
+[node name="TextEdit" type="TextEdit" parent="CanvasLayer" unique_id=1704128758]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -247.0
+offset_top = -228.0
+offset_right = 241.0
+offset_bottom = 261.0
+theme_override_colors/font_color = Color(0.2, 0.15, 0.09, 1)
+theme_override_styles/normal = SubResource("StyleBoxTexture_paper")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_paper_focus")
+theme_override_styles/read_only = SubResource("StyleBoxTexture_paper")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer" unique_id=287366245]
+anchors_preset = -1
+anchor_left = 0.497
+anchor_top = 0.5
+anchor_right = 0.497
+anchor_bottom = 0.5
+offset_left = -212.544
+offset_top = -200.0
+offset_right = 213.456
+offset_bottom = 223.0
+theme_override_colors/default_color = Color(0.2, 0.15, 0.09, 1)

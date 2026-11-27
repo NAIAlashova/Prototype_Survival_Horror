@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://cwieblvhhgyc3"]
+
+[ext_resource type="PackedScene" uid="uid://xm3tde032do5" path="res://scenes/player.tscn" id="1_1kc1q"]
+[ext_resource type="PackedScene" uid="uid://dcsq5meq6fplu" path="res://resources/apartment_baked/apartment__baked.glb" id="1_ulcgi"]
+[ext_resource type="PackedScene" uid="uid://j6rjbh68rupx" path="res://scenes/Furniture.tscn" id="2_5fb3c"]
+[ext_resource type="PackedScene" uid="uid://bk2ogo5xb7kla" path="res://scenes/Door.tscn" id="3_4msxo"]
+[ext_resource type="PackedScene" uid="uid://byeo0rd0f8i7u" path="res://scenes/Note.tscn" id="3_gjmho"]
+[ext_resource type="PackedScene" uid="uid://btn350dcbvidj" path="res://scenes/Book.tscn" id="3_t7and"]
+
+[node name="Node3D" type="Node3D" unique_id=743209400]
+
+[node name="CharacterBody3D" parent="." unique_id=4254125 instance=ExtResource("1_1kc1q")]
+MouseSensitivity = 0.006
+
+[node name="RayCast3D" parent="CharacterBody3D/Camera3D" parent_id_path=PackedInt32Array(4254125, 548492905) index="0" unique_id=899960711]
+target_position = Vector3(0, 0, -1)
+
+[node name="Apartment" type="Node3D" parent="." unique_id=231299832]
+
+[node name="Note" parent="Apartment" unique_id=1421904883 node_paths=PackedStringArray("label") instance=ExtResource("3_gjmho")]
+transform = Transform3D(-0.13783674, 0, 0.12726231, 0, 0.18760239, 0, -0.12726231, 0, -0.13783674, -2.0352287, 0.07209039, 1.0448277)
+Text = "Для того, чтобы найти секретсломай один из ящиков"
+label = NodePath("../../CharacterBody3D/CanvasLayer/LabelItemsNumber")
+
+[node name="Note2" parent="Apartment" unique_id=832957193 node_paths=PackedStringArray("label") instance=ExtResource("3_gjmho")]
+transform = Transform3D(-0.073126964, -0.049187705, 0.10056966, -0.07965469, 0.10726889, -0.005454844, -0.07866907, -0.062890306, -0.08796153, 7.3520675, 0.08561472, 3.1363683)
+Text = "Для того, чтобы найти секретсломай один из ящиков.                   Одно и то же...."
+label = NodePath("../../CharacterBody3D/CanvasLayer/LabelItemsNumber")
+
+[node name="Note3" parent="Apartment" unique_id=1864703499 node_paths=PackedStringArray("label") instance=ExtResource("3_gjmho")]
+transform = Transform3D(-0.073126964, -0.049187705, 0.10056966, -0.07965469, 0.10726889, -0.005454844, -0.07866907, -0.062890306, -0.08796153, 8.147207, 0.08561472, 3.1363683)
+Text = "Секрет"
+label = NodePath("../../CharacterBody3D/CanvasLayer/LabelItemsNumber")
+
+[node name="Book" parent="Apartment" unique_id=814992574 instance=ExtResource("3_t7and")]
+transform = Transform3D(0.39344096, -0.4047826, -2.1153264e-08, 5.634437e-09, -2.4022544e-08, 0.56448615, -0.4047826, -0.39344096, -1.270311e-08, 3.768871, 0.023, 1.8258631)
+
+[node name="Book2" parent="Apartment" unique_id=916603156 instance=ExtResource("3_t7and")]
+transform = Transform3D(0.35477275, -0.14631975, 6.3958385e-09, 0, -1.6774765e-08, -0.38376182, 0.14631975, 0.35477275, -1.5507606e-08, 4.6636353, 0.073397875, 5.5522237)
+TextStr2 = "Сегодня XX.XX.XXXXИ мне не мерещется. Она живая!! Она живая! "
+
+[node name="Furniture" parent="Apartment" unique_id=2125033486 instance=ExtResource("2_5fb3c")]
+transform = Transform3D(-2.5701116e-08, 0, -0.587973, 0, 0.587973, 0, 0.587973, 0, -2.5701116e-08, 11.634121, -0.046378613, 0.24297297)
+
+[node name="Sketchfab_Scene" parent="Apartment" unique_id=1365537174 instance=ExtResource("1_ulcgi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.708, 0, -1.626)
+
+[node name="Sketchfab_Scene2" parent="Apartment" unique_id=991430406 instance=ExtResource("1_ulcgi")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 7.196, 0, 8.515)
+
+[node name="Door" parent="Apartment" unique_id=1234180736 instance=ExtResource("3_4msxo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.467635, -0.1448721, 3.439405)
+
+[node name="Door2" parent="Apartment" unique_id=1925159137 instance=ExtResource("3_4msxo")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.620546, -0.13929346, 5.0956354)
+
+[node name="Door3" parent="Apartment" unique_id=1035501430 instance=ExtResource("3_4msxo")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1.0202302, 0, 1, 0, -4.371139e-08, 5.299616, -0.08362535, 1.8285012)
+
+[node name="Furniture2" parent="Apartment" unique_id=895461358 instance=ExtResource("2_5fb3c")]
+transform = Transform3D(-2.5701116e-08, 0, 0.587973, 0, 0.587973, 0, -0.587973, 0, -2.5701116e-08, 8.187286, -0.046378613, 2.420797)
+
+[editable path="CharacterBody3D"]
