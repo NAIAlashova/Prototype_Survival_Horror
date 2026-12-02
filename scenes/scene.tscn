@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://bk2ogo5xb7kla" path="res://scenes/Door.tscn" id="3_4msxo"]
 [ext_resource type="PackedScene" uid="uid://byeo0rd0f8i7u" path="res://scenes/Note.tscn" id="3_gjmho"]
 [ext_resource type="PackedScene" uid="uid://btn350dcbvidj" path="res://scenes/Book.tscn" id="3_t7and"]
+[ext_resource type="PackedScene" uid="uid://kd4tquk0mu5k" path="res://scenes/enemy.tscn" id="7_ruw3y"]
 
 [node name="Node3D" type="Node3D" unique_id=743209400]
 
@@ -59,5 +60,8 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1.0202302, 0, 1, 0, -4.371139e-
 
 [node name="Furniture2" parent="Apartment" unique_id=895461358 instance=ExtResource("2_5fb3c")]
 transform = Transform3D(-2.5701116e-08, 0, 0.587973, 0, 0.587973, 0, -0.587973, 0, -2.5701116e-08, 8.187286, -0.046378613, 2.420797)
+
+[node name="Enemy" parent="Apartment" unique_id=861936151 instance=ExtResource("7_ruw3y")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6.458, 0, 8.515)
 
 [editable path="CharacterBody3D"]

@@ -1,16 +1,51 @@
 [gd_scene format=3 uid="uid://kd4tquk0mu5k"]
 
+[ext_resource type="Script" uid="uid://be2yrah2cslub" path="res://scripts/object/Enemy.cs" id="1_7p1mj"]
+
 [sub_resource type="SphereShape3D" id="SphereShape3D_4kxuq"]
-radius = 1.2307101
+radius = 0.7920291
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_mti6b"]
+radius = 4.764694
+
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_4kxuq"]
+albedo_color = Color(0.11148783, 0.17658314, 0.1898126, 1)
 
 [sub_resource type="SphereMesh" id="SphereMesh_mm1bc"]
-radius = 0.75
+material = SubResource("ORMMaterial3D_4kxuq")
+radius = 0.4
 height = 1.5
 
-[node name="Enemy" type="CharacterBody3D" unique_id=167620614]
+[sub_resource type="BoxShape3D" id="BoxShape3D_4kxuq"]
+size = Vector3(4, 4, 4)
+
+[node name="Enemy" type="CharacterBody3D" unique_id=861936151]
+script = ExtResource("1_7p1mj")
+metadata/_custom_type_script = "uid://be2yrah2cslub"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=996474689]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7536278, 0)
 shape = SubResource("SphereShape3D_4kxuq")
 
+[node name="RayCast3D" type="RayCast3D" parent="." unique_id=584779576]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7536278, 0)
+target_position = Vector3(2.5, 0, 0)
+
+[node name="AudioArea3D" type="Area3D" parent="." unique_id=241125110]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7536278, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AudioArea3D" unique_id=1113736239]
+shape = SubResource("SphereShape3D_mti6b")
+
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1898594243]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7536278, 0)
 mesh = SubResource("SphereMesh_mm1bc")
+
+[node name="DamageArea3D2" type="Area3D" parent="." unique_id=297119864]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DamageArea3D2" unique_id=1567904527]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.93475485, 0)
+shape = SubResource("BoxShape3D_4kxuq")
+
+[connection signal="body_entered" from="AudioArea3D" to="." method="_on_audio_area_3d_body_entered"]
+[connection signal="body_entered" from="DamageArea3D2" to="." method="_on_damage_area_3d_body_entered"]

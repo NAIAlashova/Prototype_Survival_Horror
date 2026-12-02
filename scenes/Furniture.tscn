@@ -191,6 +191,9 @@ _data = {
 &"RESET": SubResource("Animation_k2ja1")
 }
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_4kxuq"]
+radius = 7.0
+
 [sub_resource type="Curve" id="Curve_33rni"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 2
@@ -231,6 +234,11 @@ mesh = SubResource("ArrayMesh_k2ja1")
 libraries/ = SubResource("AnimationLibrary_stq68")
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=782900460]
+
+[node name="Area3D" type="Area3D" parent="AudioStreamPlayer3D" unique_id=1962597759]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AudioStreamPlayer3D/Area3D" unique_id=1598340777]
+shape = SubResource("SphereShape3D_4kxuq")
 
 [node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=296856521]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0520554, 0)
