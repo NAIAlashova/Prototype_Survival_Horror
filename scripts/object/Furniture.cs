@@ -10,6 +10,11 @@ public partial class Furniture : StaticBody3D, IDamageable
     private AnimationPlayer animationPlayer;
     private bool isDestroyed = false;
     
+    public bool CanTakeDamage ()
+    {
+        return (!isDestroyed);
+    }
+    
     // Нанесение урона
     public void ReceiveDamage(float damage)
     {

@@ -10,28 +10,34 @@
 
 [node name="Node3D" type="Node3D" unique_id=743209400]
 
-[node name="CharacterBody3D" parent="." unique_id=4254125 instance=ExtResource("1_1kc1q")]
+[node name="Player" parent="." unique_id=4254125 instance=ExtResource("1_1kc1q")]
 MouseSensitivity = 0.006
 
-[node name="RayCast3D" parent="CharacterBody3D/Camera3D" parent_id_path=PackedInt32Array(4254125, 548492905) index="0" unique_id=899960711]
+[node name="RayCast3D" parent="Player/Camera3D" parent_id_path=PackedInt32Array(4254125, 548492905) index="0" unique_id=899960711]
 target_position = Vector3(0, 0, -1)
+
+[node name="Enemy" parent="." unique_id=861936151 instance=ExtResource("7_ruw3y")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6.458, 0, 8.515)
+
+[node name="MoveComponent" parent="Enemy" index="3" unique_id=549762313 node_paths=PackedStringArray("markerTarget")]
+markerTarget = [NodePath("../../Markers/Marker3D_1"), NodePath("../../Markers/Marker3D_2"), NodePath("../../Markers/Marker3D_3"), NodePath("../../Markers/Marker3D_4"), NodePath("../../Markers/Marker3D_5"), NodePath("../../Markers/Marker3D_6"), NodePath("../../Markers/Marker3D_7")]
 
 [node name="Apartment" type="Node3D" parent="." unique_id=231299832]
 
 [node name="Note" parent="Apartment" unique_id=1421904883 node_paths=PackedStringArray("label") instance=ExtResource("3_gjmho")]
 transform = Transform3D(-0.13783674, 0, 0.12726231, 0, 0.18760239, 0, -0.12726231, 0, -0.13783674, -2.0352287, 0.07209039, 1.0448277)
 Text = "Для того, чтобы найти секретсломай один из ящиков"
-label = NodePath("../../CharacterBody3D/CanvasLayer/LabelItemsNumber")
+label = NodePath("../../Player/CanvasLayer/LabelItemsNumber")
 
 [node name="Note2" parent="Apartment" unique_id=832957193 node_paths=PackedStringArray("label") instance=ExtResource("3_gjmho")]
 transform = Transform3D(-0.073126964, -0.049187705, 0.10056966, -0.07965469, 0.10726889, -0.005454844, -0.07866907, -0.062890306, -0.08796153, 7.3520675, 0.08561472, 3.1363683)
 Text = "Для того, чтобы найти секретсломай один из ящиков.                   Одно и то же...."
-label = NodePath("../../CharacterBody3D/CanvasLayer/LabelItemsNumber")
+label = NodePath("../../Player/CanvasLayer/LabelItemsNumber")
 
 [node name="Note3" parent="Apartment" unique_id=1864703499 node_paths=PackedStringArray("label") instance=ExtResource("3_gjmho")]
-transform = Transform3D(-0.073126964, -0.049187705, 0.10056966, -0.07965469, 0.10726889, -0.005454844, -0.07866907, -0.062890306, -0.08796153, 8.147207, 0.08561472, 3.1363683)
+transform = Transform3D(-0.073126964, -0.049187705, 0.10056966, -0.07965469, 0.10726889, -0.005454844, -0.07866907, -0.062890306, -0.08796153, 9.304632, 0.08561472, -1.1411082)
 Text = "Секрет"
-label = NodePath("../../CharacterBody3D/CanvasLayer/LabelItemsNumber")
+label = NodePath("../../Player/CanvasLayer/LabelItemsNumber")
 
 [node name="Book" parent="Apartment" unique_id=814992574 instance=ExtResource("3_t7and")]
 transform = Transform3D(0.39344096, -0.4047826, -2.1153264e-08, 5.634437e-09, -2.4022544e-08, 0.56448615, -0.4047826, -0.39344096, -1.270311e-08, 3.768871, 0.023, 1.8258631)
@@ -59,9 +65,30 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.62
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1.0202302, 0, 1, 0, -4.371139e-08, 5.299616, -0.08362535, 1.8285012)
 
 [node name="Furniture2" parent="Apartment" unique_id=895461358 instance=ExtResource("2_5fb3c")]
-transform = Transform3D(-2.5701116e-08, 0, 0.587973, 0, 0.587973, 0, -0.587973, 0, -2.5701116e-08, 8.187286, -0.046378613, 2.420797)
+transform = Transform3D(0.587973, 0, 0, 0, 0.587973, 0, 0, 0, 0.587973, 8.712665, -0.046378613, -1.7193166)
 
-[node name="Enemy" parent="Apartment" unique_id=861936151 instance=ExtResource("7_ruw3y")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6.458, 0, 8.515)
+[node name="Markers" type="Node3D" parent="." unique_id=528860417]
 
-[editable path="CharacterBody3D"]
+[node name="Marker3D_1" type="Marker3D" parent="Markers" unique_id=21754677]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.520982, -9.536743e-07, 6.051494)
+
+[node name="Marker3D_2" type="Marker3D" parent="Markers" unique_id=1750746512]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5866485, -1.9073486e-06, -0.10362339)
+
+[node name="Marker3D_3" type="Marker3D" parent="Markers" unique_id=1812998894]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.576398, -3.8146973e-06, -0.09823799)
+
+[node name="Marker3D_4" type="Marker3D" parent="Markers" unique_id=1031809846]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1635666, -3.8146973e-06, 6.861833)
+
+[node name="Marker3D_5" type="Marker3D" parent="Markers" unique_id=118877404]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.402974, -7.6293945e-06, 8.7368555)
+
+[node name="Marker3D_6" type="Marker3D" parent="Markers" unique_id=513228067]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.952284, -7.6293945e-06, -0.11119342)
+
+[node name="Marker3D_7" type="Marker3D" parent="Markers" unique_id=2017610846]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5226126, -1.4305115e-05, 3.7914743)
+
+[editable path="Player"]
+[editable path="Enemy"]

@@ -11,6 +11,12 @@ public partial class Door : Node3D, IInteractable, IDamageable
     private bool isOpen = false;
     private bool isDestroyed = false;
 
+
+    public bool CanTakeDamage ()
+    {
+        return (!isDestroyed);
+    }
+    
     // Запуск анимации закрытия/открытия двери
     public void Interactive()
     {

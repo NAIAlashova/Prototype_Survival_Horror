@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://kd4tquk0mu5k"]
 
 [ext_resource type="Script" uid="uid://be2yrah2cslub" path="res://scripts/object/Enemy.cs" id="1_7p1mj"]
+[ext_resource type="Script" uid="uid://cog13hu8vc4yh" path="res://scripts/Components/VisibleComponent.cs" id="2_4ra3w"]
+[ext_resource type="Script" uid="uid://b74yg43yso30c" path="res://scripts/Components/MoveComponent.cs" id="3_5uy6h"]
+[ext_resource type="Script" uid="uid://6y0pxeghqng0" path="res://scripts/Components/AttackedComponent.cs" id="4_5uy6h"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_4kxuq"]
 radius = 0.7920291
@@ -9,43 +12,48 @@ radius = 0.7920291
 radius = 4.764694
 
 [sub_resource type="ORMMaterial3D" id="ORMMaterial3D_4kxuq"]
-albedo_color = Color(0.11148783, 0.17658314, 0.1898126, 1)
+no_depth_test = true
+albedo_color = Color(0.60829085, 0.75292456, 0.782885, 1)
 
 [sub_resource type="SphereMesh" id="SphereMesh_mm1bc"]
 material = SubResource("ORMMaterial3D_4kxuq")
 radius = 0.4
 height = 1.5
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_4kxuq"]
-size = Vector3(4, 4, 4)
-
-[node name="Enemy" type="CharacterBody3D" unique_id=861936151]
+[node name="Enemy" type="CharacterBody3D" unique_id=861936151 node_paths=PackedStringArray("moveComponent")]
+collision_mask = 0
 script = ExtResource("1_7p1mj")
+moveComponent = NodePath("MoveComponent")
 metadata/_custom_type_script = "uid://be2yrah2cslub"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=996474689]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7536278, 0)
 shape = SubResource("SphereShape3D_4kxuq")
 
-[node name="RayCast3D" type="RayCast3D" parent="." unique_id=584779576]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7536278, 0)
-target_position = Vector3(2.5, 0, 0)
+[node name="VisibleComponent" type="Area3D" parent="." unique_id=158068665 node_paths=PackedStringArray("rayCast")]
+script = ExtResource("2_4ra3w")
+rayCast = NodePath("RayCast3D")
+metadata/_custom_type_script = "uid://cog13hu8vc4yh"
 
-[node name="AudioArea3D" type="Area3D" parent="." unique_id=241125110]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="VisibleComponent" unique_id=1113736239]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7536278, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="AudioArea3D" unique_id=1113736239]
 shape = SubResource("SphereShape3D_mti6b")
+
+[node name="RayCast3D" type="RayCast3D" parent="VisibleComponent" unique_id=1740932606]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8170662, 0)
+target_position = Vector3(4.765, 0, 0)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1898594243]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7536278, 0)
 mesh = SubResource("SphereMesh_mm1bc")
 
-[node name="DamageArea3D2" type="Area3D" parent="." unique_id=297119864]
+[node name="MoveComponent" type="Node" parent="." unique_id=549762313 node_paths=PackedStringArray("visibleComponent", "markerTarget")]
+script = ExtResource("3_5uy6h")
+visibleComponent = NodePath("../VisibleComponent")
+markerTarget = []
+metadata/_custom_type_script = "uid://b74yg43yso30c"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="DamageArea3D2" unique_id=1567904527]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.93475485, 0)
-shape = SubResource("BoxShape3D_4kxuq")
-
-[connection signal="body_entered" from="AudioArea3D" to="." method="_on_audio_area_3d_body_entered"]
-[connection signal="body_entered" from="DamageArea3D2" to="." method="_on_damage_area_3d_body_entered"]
+[node name="AttackedComponent" type="Node" parent="." unique_id=333697913 node_paths=PackedStringArray("visibleComponent")]
+script = ExtResource("4_5uy6h")
+visibleComponent = NodePath("../VisibleComponent")
+metadata/_custom_type_script = "uid://6y0pxeghqng0"

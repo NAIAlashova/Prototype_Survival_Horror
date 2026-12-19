@@ -31,6 +31,7 @@ project/assembly_name="learning-project-4"
 [global_group]
 
 Allies=""
+Enemies=""
 
 [input]
 
