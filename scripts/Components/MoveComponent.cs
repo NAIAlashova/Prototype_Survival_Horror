@@ -40,7 +40,7 @@ public partial class MoveComponent : Node
             }
         }
         // Запрашиваем новую цель, если прежняя недействительна.
-        if (!IsInstanceValid(Target))
+        if (!IsInstanceValid(Target) || (visibleComponent.VerificationTarget(Target)))
         {
             Target = visibleComponent.GetTarget();
         }
@@ -50,7 +50,7 @@ public partial class MoveComponent : Node
     private Marker3D _markerTarget;
     private void _Move(float delta)
     {
-        if (IsInstanceValid(Target)) 
+        if (IsInstanceValid(Target) && !(visibleComponent.VerificationTarget(Target))) 
         {
             Vector3 _velocity = Target.Position - parentNode.Position;
             _velocity.Y = 0f;

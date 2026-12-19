@@ -20,9 +20,10 @@ public partial class Enemy : CharacterBody3D, IDamageable
     }
 
     // Наследуемый интерфейс IDamageable, который уменьшает скорость в MoveComponent.
-    void ReceiveDamage (float damage) 
+    public void ReceiveDamage (float damage) 
     {
         moveComponent.Slowdown();
+        GD.Print($"{Name} received is slowed down.");
     }
 
     public bool CanTakeDamage()

@@ -69,7 +69,14 @@ public partial class Player : CharacterBody3D
         {
             if (collider is IInteractable i)
             {
-                label.Text = $"Press 'E' to interact with {collider.Name}";
+                if (collider is Enemy)
+                {
+                    label.Text = $"Press 'ЛКМ' to take slow down {collider.Name}";
+                }
+                else
+                {
+                    label.Text = $"Press 'E' to interact with {collider.Name}";
+                }
                 iInteractable = i;
             }
             else
@@ -153,6 +160,7 @@ public partial class Player : CharacterBody3D
                 if (iInteractable is IDamageable d)
                 {
                     d.ReceiveDamage(damage);
+                    GD.Print($"Dealt damage to {collider.Name}");
                 }
             }
         }

@@ -55,4 +55,28 @@ public partial class VisibleComponent : Area3D
         }
         return currentTarget;
     }
+
+    // Возвращает true, если цели не существует.
+    // Возвращает true, если цель заблокирована препятствием.
+    // Возвращает false, если цель доступна.
+    public bool VerificationTarget(Node3D checkingTarget)
+    {
+        if (IsInstanceValid(checkingTarget))
+        {
+            rayCast.TargetPosition = rayCast.ToLocal(checkingTarget.GlobalPosition);
+            rayCast.ForceRaycastUpdate();
+            if (rayCast.IsColliding() && rayCast.GetCollider() != checkingTarget)
+            {
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+        }
+        else
+        {
+            return true;
+        }
+    }
 }
