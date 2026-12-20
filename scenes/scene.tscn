@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://vlp4esp1sjvx" path="res://scenes/Dairy.tscn" id="5_7182s"]
 [ext_resource type="PackedScene" uid="uid://kd4tquk0mu5k" path="res://scenes/enemy.tscn" id="7_ruw3y"]
 [ext_resource type="PackedScene" uid="uid://carrcl0aunoi" path="res://scenes/Key.tscn" id="9_tpwpp"]
+[ext_resource type="Script" uid="uid://bbx5xyfd1oy2x" path="res://scripts/object/DoorWithLock.cs" id="10_7ftgl"]
 
 [node name="Node3D" type="Node3D" unique_id=743209400]
 
@@ -20,6 +21,7 @@ target_position = Vector3(0, 0, -1)
 
 [node name="Enemy" parent="." unique_id=861936151 instance=ExtResource("7_ruw3y")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6.458, 0, 8.515)
+collision_layer = 0
 
 [node name="MoveComponent" parent="Enemy" index="3" unique_id=549762313 node_paths=PackedStringArray("markerTarget")]
 markerTarget = [NodePath("../../Markers/Marker3D_1"), NodePath("../../Markers/Marker3D_2"), NodePath("../../Markers/Marker3D_3"), NodePath("../../Markers/Marker3D_4"), NodePath("../../Markers/Marker3D_5"), NodePath("../../Markers/Marker3D_6"), NodePath("../../Markers/Marker3D_7")]
@@ -73,8 +75,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.467635, -0.1448721, 3.43940
 [node name="Door2" parent="Apartment" unique_id=1925159137 instance=ExtResource("3_4msxo")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.620546, -0.13929346, 5.0956354)
 
-[node name="Door3" parent="Apartment" unique_id=1035501430 instance=ExtResource("3_4msxo")]
+[node name="Door3" parent="Apartment" unique_id=1035501430 node_paths=PackedStringArray("Key") instance=ExtResource("3_4msxo")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1.0202302, 0, 1, 0, -4.371139e-08, 5.299616, -0.08362535, 1.8285012)
+script = ExtResource("10_7ftgl")
+Key = NodePath("../Doors_Key")
+
+[node name="Doors_Key" parent="Apartment" unique_id=775781650 instance=ExtResource("9_tpwpp")]
+transform = Transform3D(1.9106855e-15, 4.371139e-08, 1, 1, -4.371139e-08, 0, 4.371139e-08, 1, -4.371139e-08, 0.59483945, 1.9542027, -2.2090871)
 
 [node name="Markers" type="Node3D" parent="." unique_id=528860417]
 

@@ -160,6 +160,14 @@ public partial class Player : CharacterBody3D
                         GD.Print("Cannot collect while reading");
                     }
                 }
+
+                if (iInteractable is ILockable l)
+                {
+                    if (l.OnLock(Inventory))
+                    {
+                        GD.Print($"Open the object.");
+                    }
+                }
             }
 
             // Урон по объекту наносится отельным действием через соответствующий интерфейс.

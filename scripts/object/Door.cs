@@ -5,11 +5,11 @@ using System;
 public partial class Door : Node3D, IInteractable, IDamageable
 {
     [Export]
-    private float Health = 50f;
+    protected float Health = 50f;
     [Export]
-    private AnimationPlayer animationPlayer;
-    private bool isOpen = false;
-    private bool isDestroyed = false;
+    protected AnimationPlayer animationPlayer;
+    protected bool isOpen = false;
+    protected bool isDestroyed = false;
 
 
     public bool CanTakeDamage ()
@@ -18,7 +18,7 @@ public partial class Door : Node3D, IInteractable, IDamageable
     }
     
     // Запуск анимации закрытия/открытия двери
-    public void Interactive()
+    public virtual void Interactive()
     {
         if (isDestroyed)
         {
