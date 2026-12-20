@@ -6,7 +6,9 @@
 [ext_resource type="PackedScene" uid="uid://bk2ogo5xb7kla" path="res://scenes/Door.tscn" id="3_4msxo"]
 [ext_resource type="PackedScene" uid="uid://byeo0rd0f8i7u" path="res://scenes/Note.tscn" id="3_gjmho"]
 [ext_resource type="PackedScene" uid="uid://btn350dcbvidj" path="res://scenes/Book.tscn" id="3_t7and"]
+[ext_resource type="PackedScene" uid="uid://vlp4esp1sjvx" path="res://scenes/Dairy.tscn" id="5_7182s"]
 [ext_resource type="PackedScene" uid="uid://kd4tquk0mu5k" path="res://scenes/enemy.tscn" id="7_ruw3y"]
+[ext_resource type="PackedScene" uid="uid://carrcl0aunoi" path="res://scenes/Key.tscn" id="9_tpwpp"]
 
 [node name="Node3D" type="Node3D" unique_id=743209400]
 
@@ -46,8 +48,18 @@ transform = Transform3D(0.39344096, -0.4047826, -2.1153264e-08, 5.634437e-09, -2
 transform = Transform3D(0.35477275, -0.14631975, 6.3958385e-09, 0, -1.6774765e-08, -0.38376182, 0.14631975, 0.35477275, -1.5507606e-08, 4.6636353, 0.073397875, 5.5522237)
 TextStr2 = "Сегодня XX.XX.XXXXИ мне не мерещется. Она живая!! Она живая! "
 
+[node name="Dairy" parent="Apartment" unique_id=513636019 node_paths=PackedStringArray("Key") instance=ExtResource("5_7182s")]
+transform = Transform3D(0.35355338, -0.24999999, 0.25, 0, 0.3535534, 0.35355338, -0.35355338, -0.24999999, 0.25, 11.50594, 0.3767941, 4.166488)
+Key = NodePath("../Diarys_Key")
+
+[node name="Diarys_Key" parent="Apartment" unique_id=2138396657 instance=ExtResource("9_tpwpp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.311876, 0.0059438543, 4.9792767)
+
 [node name="Furniture" parent="Apartment" unique_id=2125033486 instance=ExtResource("2_5fb3c")]
 transform = Transform3D(-2.5701116e-08, 0, -0.587973, 0, 0.587973, 0, 0.587973, 0, -2.5701116e-08, 11.634121, -0.046378613, 0.24297297)
+
+[node name="Furniture2" parent="Apartment" unique_id=895461358 instance=ExtResource("2_5fb3c")]
+transform = Transform3D(0.587973, 0, 0, 0, 0.587973, 0, 0, 0, 0.587973, 8.712665, -0.046378613, -1.7193166)
 
 [node name="Sketchfab_Scene" parent="Apartment" unique_id=1365537174 instance=ExtResource("1_ulcgi")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.708, 0, -1.626)
@@ -63,9 +75,6 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.62
 
 [node name="Door3" parent="Apartment" unique_id=1035501430 instance=ExtResource("3_4msxo")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1.0202302, 0, 1, 0, -4.371139e-08, 5.299616, -0.08362535, 1.8285012)
-
-[node name="Furniture2" parent="Apartment" unique_id=895461358 instance=ExtResource("2_5fb3c")]
-transform = Transform3D(0.587973, 0, 0, 0, 0.587973, 0, 0, 0, 0.587973, 8.712665, -0.046378613, -1.7193166)
 
 [node name="Markers" type="Node3D" parent="." unique_id=528860417]
 

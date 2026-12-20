@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://carrcl0aunoi"]
+
+[ext_resource type="Script" uid="uid://cubyb3pgtt22c" path="res://scripts/object/Key.cs" id="1_aruhq"]
+[ext_resource type="PackedScene" uid="uid://c1gssxo1oypt5" path="res://resources/key/Key_04_6A15160F_Mid.glb" id="1_px33k"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_4kxuq"]
+radius = 1.5
+
+[node name="Key" type="Area3D" unique_id=775781650]
+script = ExtResource("1_aruhq")
+metadata/_custom_type_script = "uid://cubyb3pgtt22c"
+
+[node name="Key_model" parent="." unique_id=408906502 instance=ExtResource("1_px33k")]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=866751779]
+shape = SubResource("SphereShape3D_4kxuq")

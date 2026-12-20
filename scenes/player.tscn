@@ -45,6 +45,21 @@ offset_bottom = 34.0
 theme_override_font_sizes/font_size = 24
 text = "0"
 
+[node name="LabelKey" type="Label" parent="CanvasLayer" unique_id=1586005242]
+offset_top = 33.0
+offset_right = 63.0
+offset_bottom = 67.0
+theme_override_font_sizes/font_size = 24
+text = "Keys:"
+
+[node name="LabelItemsNumber2" type="Label" parent="CanvasLayer" unique_id=1107363491]
+offset_left = 65.0
+offset_top = 33.0
+offset_right = 177.0
+offset_bottom = 67.0
+theme_override_font_sizes/font_size = 24
+text = "0"
+
 [node name="CameraLabel" type="Label" parent="CanvasLayer" unique_id=566210834]
 anchors_preset = -1
 anchor_left = 0.5

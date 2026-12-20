@@ -13,7 +13,8 @@ public partial class Player : CharacterBody3D
     private float damage = 10f;
     [Export]
     private Godot.Collections.Array<Node> Inventory = new Godot.Collections.Array<Node>();
-    private Label labelItemsNumber;
+    private Label labelItemsNumber1;
+    private Label labelItemsNumber2;
     private Label label;
     private RayCast3D rayCast;
     private Node collider; 
@@ -28,9 +29,10 @@ public partial class Player : CharacterBody3D
         // Захватывает Labels, связанные с интерфейсами игрока.
         label = GetNode<Label>("CanvasLayer/CameraLabel");
         rayCast = GetNode<RayCast3D>("Camera3D/RayCast3D");
-        labelItemsNumber = GetNode<Label>("CanvasLayer/LabelItemsNumber");
+        labelItemsNumber1 = GetNode<Label>("CanvasLayer/LabelItemsNumber");
+        labelItemsNumber2 = GetNode<Label>("CanvasLayer/LabelItemsNumber2");
 
-        labelItemsNumber.Text = Inventory.Count.ToString();
+        inventoryChanged();
     }
 
     // Обработка движения
@@ -82,9 +84,9 @@ public partial class Player : CharacterBody3D
             else
             {
                 iInteractable = collider.GetParentOfType<IInteractable>();
-                if (iInteractable != null)
+                if (iInteractable != null && iInteractable is Door)
                 {
-                    label.Text = $"Press 'E' to interact with door";
+                    label.Text = $"Press 'E' to interact with door.";
                 }
             }
         }
@@ -132,6 +134,12 @@ public partial class Player : CharacterBody3D
                     }
                     else
                     {
+                        if (r is ILockable lockable && !lockable.OnLock(Inventory))
+                        {
+                            GD.Print($"Cannot open the object. It may be locked.");
+                            label.Visible = true;
+                            return;
+                        }
                         r.Open();
                         isReading = true;
                     }
@@ -141,11 +149,11 @@ public partial class Player : CharacterBody3D
                 if (iInteractable is ICollectible c) 
                 {
                     Node cAsNode = c as Node;
-                    if (!(isReading) & !(Inventory.Contains(cAsNode)))
+                    if (!isReading && !Inventory.Contains(cAsNode))
                     {
-                        Inventory.Add(c as Node);
-                        labelItemsNumber.Text = Inventory.Count.ToString();
+                        Inventory.Add(cAsNode);
                         c.OnCollect();
+                        inventoryChanged();
                     }
                     else
                     {
@@ -164,5 +172,24 @@ public partial class Player : CharacterBody3D
                 }
             }
         }
+    }
+
+    private void inventoryChanged()
+    {
+        int collectedNotes = 0;
+        int collectedKeys = 0;
+        foreach (Node item in Inventory)
+        {
+            if (item is Key)
+            {
+                collectedKeys++;
+            }
+            else if (item is Note)
+            {
+                collectedNotes++;
+            }
+        }
+        labelItemsNumber1.Text = collectedNotes.ToString();
+        labelItemsNumber2.Text = collectedKeys.ToString();
     }
 }

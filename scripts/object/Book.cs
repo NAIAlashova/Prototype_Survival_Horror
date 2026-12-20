@@ -14,7 +14,7 @@ public partial class Book : Area3D, IReadable
     private RichTextLabel Str2;
     private string ItemName;
     [Export]
-    private CanvasLayer canvasLayer;
+    protected CanvasLayer canvasLayer;
     private bool isReading = false;
 
     // Задание текста книге
@@ -33,7 +33,7 @@ public partial class Book : Area3D, IReadable
     public void Interactive() {}
 
     // Чтение текста книги через Label.Visible
-    public void Open()
+    public virtual void Open()
     {
         if (canvasLayer != null)
         {
