@@ -28,7 +28,7 @@ markerTarget = [NodePath("../../Markers/Marker3D_1"), NodePath("../../Markers/Ma
 
 [node name="Apartment" type="Node3D" parent="." unique_id=231299832]
 
-[node name="Note" parent="Apartment" unique_id=1421904883 node_paths=PackedStringArray("label") instance=ExtResource("3_gjmho")]
+[node name="Note1" parent="Apartment" unique_id=1421904883 node_paths=PackedStringArray("label") instance=ExtResource("3_gjmho")]
 transform = Transform3D(-0.13783674, 0, 0.12726231, 0, 0.18760239, 0, -0.12726231, 0, -0.13783674, -2.0352287, 0.07209039, 1.0448277)
 Text = "Для того, чтобы найти секретсломай один из ящиков"
 label = NodePath("../../Player/CanvasLayer/LabelItemsNumber")
@@ -43,7 +43,32 @@ transform = Transform3D(-0.073126964, -0.049187705, 0.10056966, -0.07965469, 0.1
 Text = "Секрет"
 label = NodePath("../../Player/CanvasLayer/LabelItemsNumber")
 
-[node name="Book" parent="Apartment" unique_id=814992574 instance=ExtResource("3_t7and")]
+[node name="Note4" parent="Apartment" unique_id=26247607 node_paths=PackedStringArray("label") instance=ExtResource("3_gjmho")]
+transform = Transform3D(-0.07893952, -0.019215835, 0.106209904, -0.015979068, 0.13221513, 0.012044518, -0.10674486, -0.005581386, -0.08034692, 11.812661, 1.1205608, 0.8265532)
+Text = "Секрет"
+label = NodePath("../../Player/CanvasLayer/LabelItemsNumber")
+
+[node name="Note5" parent="Apartment" unique_id=2044307505 node_paths=PackedStringArray("label") instance=ExtResource("3_gjmho")]
+transform = Transform3D(-0.00032652944, 0.006549318, 0.13355988, -0.10654715, 0.08069177, -0.004217346, -0.08080126, -0.10642922, 0.0050213523, 1.2289208, 1.2105751, 9.007194)
+Text = "Секрет"
+label = NodePath("../../Player/CanvasLayer/LabelItemsNumber")
+
+[node name="Note6" parent="Apartment" unique_id=694770791 node_paths=PackedStringArray("label") instance=ExtResource("3_gjmho")]
+transform = Transform3D(0.08011063, 0.002141182, 0.10704651, -0.007104983, 0.13350566, 0.0026467505, -0.10683189, -0.007273317, 0.0800955, 4.7891192, 1.0661956, 3.9392724)
+Text = "Секрет"
+label = NodePath("../../Player/CanvasLayer/LabelItemsNumber")
+
+[node name="Note7" parent="Apartment" unique_id=1522294678 node_paths=PackedStringArray("label") instance=ExtResource("3_gjmho")]
+transform = Transform3D(-0.0964917, -0.031248044, 0.08714443, 0.04073632, -0.12736359, -0.000563981, 0.08313332, 0.02614048, 0.10142375, 9.852285, 0.06829357, 5.3650627)
+Text = "Секрет"
+label = NodePath("../../Player/CanvasLayer/LabelItemsNumber")
+
+[node name="Note8" parent="Apartment" unique_id=125298711 node_paths=PackedStringArray("label") instance=ExtResource("3_gjmho")]
+transform = Transform3D(8.742278e-09, -0.2, -3.019916e-08, -0.2, -8.742278e-09, 0, -1.3200473e-15, 3.019916e-08, -0.2, 2.0414348, 2.0943928, 1.9314189)
+Text = "Секрет"
+label = NodePath("../../Player/CanvasLayer/LabelItemsNumber")
+
+[node name="Book1" parent="Apartment" unique_id=814992574 instance=ExtResource("3_t7and")]
 transform = Transform3D(0.39344096, -0.4047826, -2.1153264e-08, 5.634437e-09, -2.4022544e-08, 0.56448615, -0.4047826, -0.39344096, -1.270311e-08, 3.768871, 0.023, 1.8258631)
 
 [node name="Book2" parent="Apartment" unique_id=916603156 instance=ExtResource("3_t7and")]
@@ -57,11 +82,20 @@ Key = NodePath("../Diarys_Key")
 [node name="Diarys_Key" parent="Apartment" unique_id=2138396657 instance=ExtResource("9_tpwpp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.311876, 0.0059438543, 4.9792767)
 
-[node name="Furniture" parent="Apartment" unique_id=2125033486 instance=ExtResource("2_5fb3c")]
+[node name="Furniture1" parent="Apartment" unique_id=2125033486 instance=ExtResource("2_5fb3c")]
 transform = Transform3D(-2.5701116e-08, 0, -0.587973, 0, 0.587973, 0, 0.587973, 0, -2.5701116e-08, 11.634121, -0.046378613, 0.24297297)
 
 [node name="Furniture2" parent="Apartment" unique_id=895461358 instance=ExtResource("2_5fb3c")]
 transform = Transform3D(0.587973, 0, 0, 0, 0.587973, 0, 0, 0, 0.587973, 8.712665, -0.046378613, -1.7193166)
+
+[node name="Furniture3" parent="Apartment" unique_id=1370327621 instance=ExtResource("2_5fb3c")]
+transform = Transform3D(1.7484556e-08, 2.6400945e-15, 0.4, 6.039832e-08, -0.4, 0, 0.4, 6.039832e-08, -1.7484556e-08, 1.0629843, 3.0497885, 4.111061)
+
+[node name="Furniture4" parent="Apartment" unique_id=1305156244 instance=ExtResource("2_5fb3c")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 4.4446373, 0.08706208, 3.9420533)
+
+[node name="Furniture5" parent="Apartment" unique_id=1418659254 instance=ExtResource("2_5fb3c")]
+transform = Transform3D(-2.5701116e-08, 0, 0.587973, 0, 0.587973, 0, -0.587973, 0, -2.5701116e-08, 1.3001488, -0.046378613, 8.180263)
 
 [node name="Sketchfab_Scene" parent="Apartment" unique_id=1365537174 instance=ExtResource("1_ulcgi")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.708, 0, -1.626)
@@ -69,7 +103,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.708, 0, -1.626)
 [node name="Sketchfab_Scene2" parent="Apartment" unique_id=991430406 instance=ExtResource("1_ulcgi")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 7.196, 0, 8.515)
 
-[node name="Door" parent="Apartment" unique_id=1234180736 instance=ExtResource("3_4msxo")]
+[node name="Door1" parent="Apartment" unique_id=1234180736 instance=ExtResource("3_4msxo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.467635, -0.1448721, 3.439405)
 
 [node name="Door2" parent="Apartment" unique_id=1925159137 instance=ExtResource("3_4msxo")]
