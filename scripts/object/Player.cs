@@ -20,6 +20,7 @@ public partial class Player : CharacterBody3D, IDamageable
     private Node collider; 
     private IInteractable iInteractable;
     private bool isReading = false;
+    private bool _isGameOver = false;
     private Timer timer;
 
     public override void _Ready()
@@ -59,7 +60,7 @@ public partial class Player : CharacterBody3D, IDamageable
 
     public override void _Process(double delta)
     {
-        if (timer != null && timer.IsStopped() == true)
+        if (_isGameOver && timer.IsStopped() == true)
         {
             GetTree().Quit();
         }
@@ -70,7 +71,10 @@ public partial class Player : CharacterBody3D, IDamageable
 
         // Заново определяем объект под прицелом каждый кадр.
         iInteractable = null;
-        label.Text = "";
+        if (!_isGameOver)
+        {
+            label.Text = "";
+        }
 
         //Проверка на интерактивность объекта
         if (collider != null)
@@ -222,6 +226,7 @@ public partial class Player : CharacterBody3D, IDamageable
     public void Win()
     {
         label.Text = $"You win!";
+        _isGameOver = true;
         GD.Print($"You win!");
         Enemy enemy = GetNode<Enemy>("../Enemy");
         enemy.QueueFree();
@@ -239,7 +244,13 @@ public partial class Player : CharacterBody3D, IDamageable
     public void Die ()
     {
         GD.Print($"Player has died.");
-        GetTree().Quit();
+        label.Text = $"You lose!";
+        _isGameOver = true;
+        timer = new Timer();
+        timer.WaitTime = 3.0f;
+        timer.OneShot = true;
+        AddChild(timer);
+        timer.Start();
     }
     public bool CanTakeDamage ()
     {

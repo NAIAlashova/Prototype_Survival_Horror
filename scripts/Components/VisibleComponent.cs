@@ -18,6 +18,8 @@ public partial class VisibleComponent : Area3D
     // Выбирает ближайшего противника среди тел в области.
     public Node3D GetTarget()
     {
+        currentTarget = null;
+        
         // Перебираем тела внутри области обнаружения.
         foreach (var item in GetOverlappingBodies())
         {
@@ -29,7 +31,7 @@ public partial class VisibleComponent : Area3D
                 if (IsInstanceValid(currentTarget))
                 {
                     // Сравниваем расстояния с последующими подходящими телами и сохраняем ближайшую.
-                    if ((item.Position.DistanceTo(parentNode.Position) < currentTarget.Position.DistanceTo(parentNode.Position)) && (currentTarget is IDamageable))
+                    if ((item.Position.DistanceTo(parentNode.Position) < currentTarget.Position.DistanceTo(parentNode.Position)) && (currentTarget is not Player))
                     {
                         if (item is IDamageable d && d.CanTakeDamage())
                         {
@@ -37,7 +39,7 @@ public partial class VisibleComponent : Area3D
                         }
                     }
                 }
-                if (item is IDamageable damageble && damageble.CanTakeDamage())
+                else if (item is IDamageable damageble && damageble.CanTakeDamage())
                 {
                     currentTarget = item;
                 }

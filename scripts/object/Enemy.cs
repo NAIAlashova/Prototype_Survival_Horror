@@ -7,18 +7,34 @@ public partial class Enemy : CharacterBody3D, IDamageable
 {
     [Export]
     private MoveComponent moveComponent;
+    [Export] 
+    private MeshInstance3D _mesh;
+    private BaseMaterial3D _material;
 
-    private Vector3 _pos;
-    private Node collider; 
-    public override void _PhysicsProcess(double delta)
+    public override void _Ready()
     {
-        _pos = Position;
-        if (moveComponent != null)
+        _material = _mesh.GetActiveMaterial(0) as BaseMaterial3D;
+        SetAlwaysVisible();
+    }
+
+    // Включает видимость Призрака сквозь стены.
+    public void SetAlwaysVisible()
+    {
+        if (_material != null)
         {
-            moveComponent._PhysicsProcess(delta);
+            _material.NoDepthTest = true;
         }
     }
 
+    // Возвращает обычную видимость Призрака.
+    public void SetHidden()
+    {
+        if (_material != null)
+        {
+            _material.NoDepthTest = false;
+        }
+    }
+    
     // Наследуемый интерфейс IDamageable, который уменьшает скорость в MoveComponent.
     public void ReceiveDamage (float damage) 
     {

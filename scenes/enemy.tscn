@@ -12,7 +12,6 @@ radius = 0.7920291
 radius = 4.764694
 
 [sub_resource type="ORMMaterial3D" id="ORMMaterial3D_4kxuq"]
-no_depth_test = true
 albedo_color = Color(0.60829085, 0.75292456, 0.782885, 1)
 
 [sub_resource type="SphereMesh" id="SphereMesh_mm1bc"]
@@ -20,10 +19,11 @@ material = SubResource("ORMMaterial3D_4kxuq")
 radius = 0.4
 height = 1.5
 
-[node name="Enemy" type="CharacterBody3D" unique_id=861936151 node_paths=PackedStringArray("moveComponent")]
+[node name="Enemy" type="CharacterBody3D" unique_id=861936151 node_paths=PackedStringArray("moveComponent", "_mesh")]
 collision_mask = 0
 script = ExtResource("1_7p1mj")
 moveComponent = NodePath("MoveComponent")
+_mesh = NodePath("MeshInstance3D")
 metadata/_custom_type_script = "uid://be2yrah2cslub"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=996474689]
