@@ -21,7 +21,6 @@ target_position = Vector3(0, 0, -1)
 
 [node name="Enemy" parent="." unique_id=861936151 instance=ExtResource("7_ruw3y")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6.458, 0, 8.515)
-collision_layer = 0
 
 [node name="MoveComponent" parent="Enemy" index="3" unique_id=549762313 node_paths=PackedStringArray("markerTarget")]
 markerTarget = [NodePath("../../Markers/Marker3D_1"), NodePath("../../Markers/Marker3D_2"), NodePath("../../Markers/Marker3D_3"), NodePath("../../Markers/Marker3D_4"), NodePath("../../Markers/Marker3D_5"), NodePath("../../Markers/Marker3D_6"), NodePath("../../Markers/Marker3D_7")]
@@ -35,7 +34,7 @@ label = NodePath("../../Player/CanvasLayer/LabelItemsNumber")
 
 [node name="Note2" parent="Apartment" unique_id=832957193 node_paths=PackedStringArray("label") instance=ExtResource("3_gjmho")]
 transform = Transform3D(-0.073126964, -0.049187705, 0.10056966, -0.07965469, 0.10726889, -0.005454844, -0.07866907, -0.062890306, -0.08796153, 7.3520675, 0.08561472, 3.1363683)
-Text = "Для того, чтобы найти секретсломай один из ящиков.                   Одно и то же...."
+Text = "Новая записка. В сцене она имеет номер 2"
 label = NodePath("../../Player/CanvasLayer/LabelItemsNumber")
 
 [node name="Note3" parent="Apartment" unique_id=1864703499 node_paths=PackedStringArray("label") instance=ExtResource("3_gjmho")]
@@ -45,27 +44,27 @@ label = NodePath("../../Player/CanvasLayer/LabelItemsNumber")
 
 [node name="Note4" parent="Apartment" unique_id=26247607 node_paths=PackedStringArray("label") instance=ExtResource("3_gjmho")]
 transform = Transform3D(-0.07893952, -0.019215835, 0.106209904, -0.015979068, 0.13221513, 0.012044518, -0.10674486, -0.005581386, -0.08034692, 11.812661, 1.1205608, 0.8265532)
-Text = "Секрет"
+Text = "Очень сложно придумать, где красиво разместить 8 записок."
 label = NodePath("../../Player/CanvasLayer/LabelItemsNumber")
 
 [node name="Note5" parent="Apartment" unique_id=2044307505 node_paths=PackedStringArray("label") instance=ExtResource("3_gjmho")]
 transform = Transform3D(-0.00032652944, 0.006549318, 0.13355988, -0.10654715, 0.08069177, -0.004217346, -0.08080126, -0.10642922, 0.0050213523, 1.2289208, 1.2105751, 9.007194)
-Text = "Секрет"
+Text = "Записки. Записки. Записки."
 label = NodePath("../../Player/CanvasLayer/LabelItemsNumber")
 
 [node name="Note6" parent="Apartment" unique_id=694770791 node_paths=PackedStringArray("label") instance=ExtResource("3_gjmho")]
 transform = Transform3D(0.08011063, 0.002141182, 0.10704651, -0.007104983, 0.13350566, 0.0026467505, -0.10683189, -0.007273317, 0.0800955, 4.7891192, 1.0661956, 3.9392724)
-Text = "Секрет"
+Text = "Новая записка. На комоде лежит."
 label = NodePath("../../Player/CanvasLayer/LabelItemsNumber")
 
 [node name="Note7" parent="Apartment" unique_id=1522294678 node_paths=PackedStringArray("label") instance=ExtResource("3_gjmho")]
 transform = Transform3D(-0.0964917, -0.031248044, 0.08714443, 0.04073632, -0.12736359, -0.000563981, 0.08313332, 0.02614048, 0.10142375, 9.852285, 0.06829357, 5.3650627)
-Text = "Секрет"
+Text = "Перевернутая записка. Стратегический номер 7."
 label = NodePath("../../Player/CanvasLayer/LabelItemsNumber")
 
 [node name="Note8" parent="Apartment" unique_id=125298711 node_paths=PackedStringArray("label") instance=ExtResource("3_gjmho")]
-transform = Transform3D(8.742278e-09, -0.2, -3.019916e-08, -0.2, -8.742278e-09, 0, -1.3200473e-15, 3.019916e-08, -0.2, 2.0414348, 2.0943928, 1.9314189)
-Text = "Секрет"
+transform = Transform3D(-8.742278e-09, 0.2, 0, -0.2, -8.742278e-09, 0, 0, 0, 0.2, 2.0828974, 2.0943928, 1.9314189)
+Text = "Последний"
 label = NodePath("../../Player/CanvasLayer/LabelItemsNumber")
 
 [node name="Book1" parent="Apartment" unique_id=814992574 instance=ExtResource("3_t7and")]

@@ -38,6 +38,15 @@ public partial class AttackedComponent : Node
         // Вызываем метод TakeDamage у цели, если она реализует интерфейс IDamageable.
         if (IsInstanceValid(Target) && Target is IDamageable damageable) 
         {
+            if (Target is Player)
+            {
+                Vector3 direction = Target.GlobalPosition - parentNode.GlobalPosition;
+                direction.Y = 0f;
+                if (direction.Length() > 1f)
+                {
+                    return;
+                }
+            }
             TakeDamage(damageable);
         }
     }

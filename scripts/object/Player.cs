@@ -2,7 +2,7 @@ using Godot;
 using System;
 
 [GlobalClass]
-public partial class Player : CharacterBody3D
+public partial class Player : CharacterBody3D, IDamageable
 {
     private float gravity = ProjectSettings.GetSetting("physics/3d/default_gravity").AsSingle();
     [Export]
@@ -20,6 +20,7 @@ public partial class Player : CharacterBody3D
     private Node collider; 
     private IInteractable iInteractable;
     private bool isReading = false;
+    private Timer timer;
 
     public override void _Ready()
     {
@@ -58,6 +59,11 @@ public partial class Player : CharacterBody3D
 
     public override void _Process(double delta)
     {
+        if (timer != null && timer.IsStopped() == true)
+        {
+            GetTree().Quit();
+        }
+
         // Луч зрения
         rayCast.ForceRaycastUpdate();
         collider = rayCast.GetCollider() as Node;
@@ -74,6 +80,10 @@ public partial class Player : CharacterBody3D
                 if (collider is Enemy)
                 {
                     label.Text = $"Press 'ЛКМ' to take slow down {collider.Name}";
+                }
+                else if (collider is Player)
+                {
+                    collider = null;
                 }
                 else
                 {
@@ -137,7 +147,6 @@ public partial class Player : CharacterBody3D
                         if (r is ILockable lockable && !lockable.OnLock(Inventory))
                         {
                             GD.Print($"Cannot open the object. It may be locked.");
-                            label.Visible = true;
                             return;
                         }
                         r.Open();
@@ -195,9 +204,45 @@ public partial class Player : CharacterBody3D
             else if (item is Note)
             {
                 collectedNotes++;
+                TryWin(collectedNotes);
             }
         }
         labelItemsNumber1.Text = collectedNotes.ToString();
         labelItemsNumber2.Text = collectedKeys.ToString();
+    }
+
+    private void TryWin(int collectedNotes)
+    {
+        if (collectedNotes == 8)
+        {
+            Win();
+        }
+    }
+
+    public void Win()
+    {
+        label.Text = $"You win!";
+        GD.Print($"You win!");
+        Enemy enemy = GetNode<Enemy>("../Enemy");
+        enemy.QueueFree();
+        timer = new Timer();
+        timer.WaitTime = 3.0f;
+        timer.OneShot = true;
+        AddChild(timer);
+        timer.Start();
+    }
+
+    public void ReceiveDamage (float damage)
+    {
+        Die();
+    }
+    public void Die ()
+    {
+        GD.Print($"Player has died.");
+        GetTree().Quit();
+    }
+    public bool CanTakeDamage ()
+    {
+        return true;
     }
 }

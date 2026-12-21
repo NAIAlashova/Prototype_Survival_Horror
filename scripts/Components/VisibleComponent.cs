@@ -26,30 +26,20 @@ public partial class VisibleComponent : Area3D
             rayCast.ForceRaycastUpdate();
             if (rayCast.IsColliding() && rayCast.GetCollider() == item)
             {
-                if (item is IDamageable || item is Player)
+                if (IsInstanceValid(currentTarget))
                 {
-                    if (IsInstanceValid(currentTarget))
+                    // Сравниваем расстояния с последующими подходящими телами и сохраняем ближайшую.
+                    if ((item.Position.DistanceTo(parentNode.Position) < currentTarget.Position.DistanceTo(parentNode.Position)) && (currentTarget is IDamageable))
                     {
-                        // Сравниваем расстояния с последующими подходящими телами и сохраняем ближайшую.
-                        if ((item.Position.DistanceTo(parentNode.Position) < currentTarget.Position.DistanceTo(parentNode.Position)) && (currentTarget is IDamageable))
+                        if (item is IDamageable d && d.CanTakeDamage())
                         {
-                            if (item is IDamageable damageable)
-                            {
-                                if (damageable.CanTakeDamage())
-                                {
-                                    currentTarget = item;
-                                }
-                            }
-                            else 
-                            {
-                                currentTarget = item;
-                            }
+                            currentTarget = item;
                         }
                     }
-                    else
-                    {
-                        currentTarget = item;
-                    }
+                }
+                if (item is IDamageable damageble && damageble.CanTakeDamage())
+                {
+                    currentTarget = item;
                 }
             }
         }
