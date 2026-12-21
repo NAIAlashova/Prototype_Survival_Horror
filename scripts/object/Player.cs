@@ -60,7 +60,7 @@ public partial class Player : CharacterBody3D, IDamageable
 
     public override void _Process(double delta)
     {
-        if (_isGameOver && timer.IsStopped() == true)
+        if (_isGameOver && timer != null && timer.IsStopped() == true)
         {
             GetTree().Quit();
         }
