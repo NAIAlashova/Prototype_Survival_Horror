@@ -9,8 +9,6 @@ public partial class AttackedComponent : Node
     [Export]
     private VisibleComponent visibleComponent;
 
-
-    // Сохраняет ссылку на перемещаемую башню.
     public override void _Ready()
     {
       parentNode = GetParent<CharacterBody3D>();  
@@ -51,6 +49,7 @@ public partial class AttackedComponent : Node
         }
     }
 
+    // Нанесение урона
     private void TakeDamage(IDamageable damageable)
     {
         damageable.ReceiveDamage(10f);

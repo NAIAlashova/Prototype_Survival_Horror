@@ -8,6 +8,7 @@ public partial class Key : Area3D, ICollectible
 
     public void Interactive() {}
 
+    // Собираем ключ, изменяя его видимость на сцене. 
     public void OnCollect()
     {
         if (!isCollected)

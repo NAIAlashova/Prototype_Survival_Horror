@@ -40,6 +40,12 @@ public partial class Player : CharacterBody3D, IDamageable
     // Обработка движения
     public override void _PhysicsProcess(double delta)
     {
+        // В случае, если игра завершена, тогда прекращаем обработку движения.
+        if (_isGameOver)
+        {
+            return;
+        }
+
         Vector3 velocity = Velocity;
         velocity.Y -= gravity * (float)delta;
 
@@ -60,9 +66,14 @@ public partial class Player : CharacterBody3D, IDamageable
 
     public override void _Process(double delta)
     {
+        // Анализ завершения игры и выхода из нее через таймер.
         if (_isGameOver && timer != null && timer.IsStopped() == true)
         {
             GetTree().Quit();
+        }
+        else if (_isGameOver)
+        {
+            return;
         }
 
         // Луч зрения
@@ -148,6 +159,7 @@ public partial class Player : CharacterBody3D, IDamageable
                     }
                     else
                     {
+                        // Анализируем, может ли игрок открыть объект с интерфейсом ILockable, если он реализован.
                         if (r is ILockable lockable && !lockable.OnLock(Inventory))
                         {
                             GD.Print($"Cannot open the object. It may be locked.");
@@ -174,6 +186,7 @@ public partial class Player : CharacterBody3D, IDamageable
                     }
                 }
 
+                // Открывает объект с интерфейсом ILockable, если он реализован.
                 if (iInteractable is ILockable l)
                 {
                     if (l.OnLock(Inventory))
@@ -195,6 +208,8 @@ public partial class Player : CharacterBody3D, IDamageable
         }
     }
 
+    // Метод по обновлению информации о собраных ключах и записках.
+    // Это мой способ реализовать возможность проверять инвентарь.
     private void inventoryChanged()
     {
         int collectedNotes = 0;
@@ -215,6 +230,7 @@ public partial class Player : CharacterBody3D, IDamageable
         labelItemsNumber2.Text = collectedKeys.ToString();
     }
 
+    // Проверка условия победы
     private void TryWin(int collectedNotes)
     {
         if (collectedNotes == 8)
@@ -226,8 +242,21 @@ public partial class Player : CharacterBody3D, IDamageable
     public void Win()
     {
         label.Text = $"You win!";
-        _isGameOver = true;
         GD.Print($"You win!");
+        Die();
+    }
+
+    // Поскольку урон игроку может нанести только призкак, контакт с которым является услоием поражения, то этот метод реализует логику поражения.
+    public void ReceiveDamage (float damage)
+    {
+        GD.Print($"Player has died.");
+        label.Text = $"You lose!";
+        Die();
+    }
+
+    // Смерть игрока и конец игры. Используется и при победе, и при поражении.
+    public void Die ()
+    {
         Enemy enemy = GetNode<Enemy>("../Enemy");
         enemy.QueueFree();
         timer = new Timer();
@@ -235,22 +264,7 @@ public partial class Player : CharacterBody3D, IDamageable
         timer.OneShot = true;
         AddChild(timer);
         timer.Start();
-    }
-
-    public void ReceiveDamage (float damage)
-    {
-        Die();
-    }
-    public void Die ()
-    {
-        GD.Print($"Player has died.");
-        label.Text = $"You lose!";
         _isGameOver = true;
-        timer = new Timer();
-        timer.WaitTime = 3.0f;
-        timer.OneShot = true;
-        AddChild(timer);
-        timer.Start();
     }
     public bool CanTakeDamage ()
     {

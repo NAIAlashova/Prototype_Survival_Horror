@@ -9,7 +9,6 @@ public partial class VisibleComponent : Area3D
     [Export]
     private RayCast3D rayCast;
     
-    // Сохраняет башню, для которой ищет цели.
     public override void _Ready()
     {
         parentNode = GetParent<CharacterBody3D>();
@@ -37,6 +36,15 @@ public partial class VisibleComponent : Area3D
                         {
                             currentTarget = item;
                         }
+                    }
+                    // Приоритет игрока над другими целями.
+                    else if (item is Player)
+                    {
+                        currentTarget = item;
+                    }
+                    if (item is Player)
+                    {
+                        currentTarget = item;
                     }
                 }
                 else if (item is IDamageable damageble && damageble.CanTakeDamage())

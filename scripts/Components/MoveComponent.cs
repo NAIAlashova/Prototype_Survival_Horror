@@ -18,8 +18,6 @@ public partial class MoveComponent : Node
     [Export]
     private Marker3D[] markerTarget;
 
-
-    // Сохраняет ссылку на перемещаемую башню.
     public override void _Ready()
     {
       parentNode = GetParent<CharacterBody3D>();  
@@ -50,6 +48,7 @@ public partial class MoveComponent : Node
     private Marker3D _markerTarget;
     private void _Move(float delta)
     {
+        // Задаём скорость движения к объекту цели.
         if (IsInstanceValid(Target) && !(visibleComponent.VerificationTarget(Target))) 
         {
             Vector3 _velocity = Target.Position - parentNode.Position;
@@ -63,6 +62,7 @@ public partial class MoveComponent : Node
             {
                 Vector3 direction = _markerTarget.GlobalPosition - parentNode.GlobalPosition;
                 direction.Y = 0f;
+                // Если враг уже находится рядом с данным маркером, то запрашивается новый маркер.
                 if (direction.LengthSquared() < 1f)
                 {
                     _markerTarget = GetMarkers();
@@ -79,6 +79,7 @@ public partial class MoveComponent : Node
         parentNode.MoveAndSlide();
     }
 
+    // Получение нового маркера из списка через генерацию рандомного числа.
     private Marker3D GetMarkers()
     {
         int index = GD.RandRange(0, markerTarget.Length - 1);
@@ -101,7 +102,7 @@ public partial class MoveComponent : Node
         return _markerTarget;
     }
 
-    // Замедляет башню в четыре раза на 20 секунд.
+    // Замедляет родителя в четыре раза на 20 секунд.
     public virtual void Slowdown()
     {
         if (!isSlowed)
